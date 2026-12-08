@@ -133,13 +133,3 @@ Fotos do Pexels, de Oleksandra, Polina Tankilevitch, RDNE Stock project, th2city
 - Há uma única profissional: dois atendimentos não podem acontecer ao mesmo tempo
 - Não há lembrete automático por WhatsApp ou e-mail
 
-## O que aprendi
-
-- Modelar horários como intervalos e evitar conflitos de forma que **dois pedidos simultâneos não reservem o mesmo horário**
-- Separar regras de negócio em funções puras para testá-las sem banco nem servidor
-- Trabalhar com datas e fusos sem deixar o fuso do servidor ou do navegador mudar o dia
-- Aplicar gradientes de opacidade (`mask-image`) para integrar fotos ao layout sem perder a legibilidade do texto
-- Migrar um banco já existente ao adicionar uma coluna, sem perder dados
-- Escrever testes que realmente falham quando a regra quebra (testei alterando o código de propósito)
-- Construir um painel administrativo com autenticação, e tratar o que acontece quando a sessão expira
-

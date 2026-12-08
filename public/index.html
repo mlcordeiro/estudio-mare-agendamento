@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agende cabelo, pele, unhas e cílios no Estúdio Maré, em Boa Viagem, no Recife. Escolha o serviço e o horário livre, sem esperar resposta no WhatsApp.">
+  <meta name="theme-color" content="#000000">
+  <title>Agende seu horário | Estúdio Maré</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="cliente.css">
+</head>
+<body>
+  <a class="pular" href="#passos">Ir para o agendamento</a>
+
+  <!-- Capa -->
+  <header class="capa" id="capa">
+    <div class="capa-fotos" aria-hidden="true">
+      <img src="img/corte-masculino.webp" alt="" width="1100" height="1000" fetchpriority="high">
+      <img src="img/pele.webp" alt="" width="1100" height="1000">
+      <img src="img/barba.webp" alt="" width="1100" height="1000">
+      <img src="img/unhas.webp" alt="" width="1100" height="1000">
+    </div>
+
+    <div class="capa-topo">
+      <img class="capa-logo" src="img/favicon.svg" alt="" width="44" height="44">
+      <button type="button" class="capa-link" data-abrir-consulta>Já tenho um código</button>
+    </div>
+
+    <div class="capa-texto">
+      <h1 class="capa-nome"><span>Estúdio</span> <span>Maré</span></h1>
+      <p class="capa-sub">Cabelo, barba, unhas, pele e cílios em Boa Viagem, no Recife.</p>
+      <p class="capa-horario">Segunda a sábado, das 9h às 18h</p>
+      <a class="cta" href="#agendar" id="ir-agendar">
+        <span class="cta-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="3"/>
+            <path d="M8 3v4M16 3v4"/>
+            <path d="M6.5 14.2c1.4-1.8 2.8-1.8 4.2 0s2.8 1.8 4.2 0 1.6-1.4 2.6-1.4"/>
+          </svg>
+        </span>
+        Agendar serviço
+      </a>
+    </div>
+  </header>
+
+  <div class="pagina" id="agendar">
+    <!-- Painel da marca com o ticket de reserva -->
+    <aside class="painel">
+      <!-- Fotos decorativas: a do serviço escolhido aparece e se dissolve no preto do painel -->
+      <div class="painel-fotos" aria-hidden="true">
+        <img src="img/cabelo.webp" alt="" data-foto="cabelo" class="ativa" width="1100" height="1000" fetchpriority="high">
+        <img src="img/corte-masculino.webp" alt="" data-foto="corte-masculino" width="1100" height="1000">
+        <img src="img/escova.webp" alt="" data-foto="escova" width="1100" height="1000">
+        <img src="img/barba.webp" alt="" data-foto="barba" width="1100" height="1000">
+        <img src="img/coloracao.webp" alt="" data-foto="coloracao" width="1100" height="1000">
+        <img src="img/pele.webp" alt="" data-foto="pele" width="1100" height="1000">
+        <img src="img/unhas.webp" alt="" data-foto="unhas" width="1100" height="1000">
+        <img src="img/cilios.webp" alt="" data-foto="cilios" width="1100" height="1000">
+      </div>
+
+      <header class="marca">
+        <p class="marca-nome" id="salao-nome">Estúdio Maré</p>
+        <p class="marca-texto">Cabelo, pele, unhas e cílios em Boa Viagem, no Recife. Escolha o serviço e o horário livre, sem esperar resposta no WhatsApp.</p>
+        <p class="marca-horario" id="salao-horario">Segunda a sábado, das 9h às 18h</p>
+      </header>
+
+      <section class="ticket" aria-labelledby="ticket-titulo">
+        <h2 id="ticket-titulo">Seu agendamento</h2>
+        <dl>
+          <div class="ticket-linha"><dt>Serviço</dt><dd id="t-servico" class="vazio">Escolha um serviço</dd></div>
+          <div class="ticket-linha"><dt>Quando</dt><dd id="t-quando" class="vazio">Escolha dia e horário</dd></div>
+          <div class="ticket-linha"><dt>Duração</dt><dd id="t-duracao" class="vazio">—</dd></div>
+        </dl>
+        <div class="ticket-corte" aria-hidden="true"></div>
+        <div class="ticket-total">
+          <span>Total</span>
+          <strong id="t-total">—</strong>
+        </div>
+      </section>
+
+      <footer class="painel-rodape">
+        <button type="button" class="botao-texto" data-abrir-consulta>Já tenho um código</button>
+              </footer>
+    </aside>
+
+    <!-- Passos -->
+    <main class="conteudo" id="passos" tabindex="-1">
+      <div class="progresso" id="progresso" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+
+      <!-- Passo 1 -->
+      <section class="passo" id="passo-1" aria-labelledby="h-1">
+        <p class="passo-numero">Passo 1 de 3</p>
+        <h2 id="h-1" tabindex="-1">Qual serviço você quer?</h2>
+        <ul class="servicos" id="lista-servicos" role="group" aria-labelledby="h-1">
+          <li class="carregando">Carregando serviços…</li>
+        </ul>
+      </section>
+
+      <!-- Passo 2 -->
+      <section class="passo" id="passo-2" aria-labelledby="h-2" hidden>
+        <p class="passo-numero">Passo 2 de 3</p>
+        <h2 id="h-2" tabindex="-1">Quando fica bom para você?</h2>
+        <div class="dias" id="lista-dias" role="group" aria-label="Dia"></div>
+        <div id="area-horarios" aria-live="polite">
+          <p class="dica">Escolha um dia para ver os horários livres.</p>
+        </div>
+        <div class="passo-acoes">
+          <button type="button" class="botao botao-contorno" data-voltar>Voltar</button>
+        </div>
+      </section>
+
+      <!-- Passo 3 -->
+      <section class="passo" id="passo-3" aria-labelledby="h-3" hidden>
+        <p class="passo-numero">Passo 3 de 3</p>
+        <h2 id="h-3" tabindex="-1">Seus dados</h2>
+        <form id="form-dados" novalidate>
+          <p id="erro-dados" class="erro" role="alert" hidden></p>
+          <label class="campo" for="nome">
+            <span class="campo-rotulo">Nome</span>
+            <input type="text" id="nome" name="nome" autocomplete="name" maxlength="80" required>
+          </label>
+          <label class="campo" for="telefone">
+            <span class="campo-rotulo">Telefone com DDD</span>
+            <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(81) 99999-1234" maxlength="20" required>
+            <span class="campo-ajuda">Usamos só para falar sobre o seu horário.</span>
+          </label>
+          <div class="passo-acoes">
+            <button type="button" class="botao botao-contorno" data-voltar>Voltar</button>
+            <button type="submit" class="botao botao-principal" id="btn-confirmar">Confirmar agendamento</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Confirmação -->
+      <section class="passo confirmacao" id="passo-ok" aria-labelledby="h-ok" hidden>
+        <p class="selo">Horário reservado</p>
+        <h2 id="h-ok" tabindex="-1"></h2>
+        <p class="confirmacao-texto" id="ok-texto"></p>
+
+        <div class="codigo-bloco">
+          <span>Seu código</span>
+          <strong id="ok-codigo"></strong>
+          <span class="codigo-ajuda">Guarde este código. Com ele você consulta ou cancela o agendamento.</span>
+        </div>
+
+        <div class="passo-acoes passo-acoes-ok">
+          <a class="botao botao-whatsapp" id="ok-whats" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+          <button type="button" class="botao botao-contorno" id="ok-calendario">Salvar no calendário</button>
+          <button type="button" class="botao botao-perigo" id="ok-cancelar">Cancelar agendamento</button>
+        </div>
+        <button type="button" class="botao-texto" id="ok-novo">Fazer outro agendamento</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Consulta por código -->
+  <dialog id="dlg-consulta" aria-labelledby="dlg-consulta-titulo">
+    <h2 id="dlg-consulta-titulo">Consultar agendamento</h2>
+    <form id="form-consulta" novalidate>
+      <label class="campo campo-primeiro" for="codigo-busca">
+        <span class="campo-rotulo">Código do agendamento</span>
+        <input type="text" id="codigo-busca" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="Ex.: K7M2QX9A">
+      </label>
+      <p id="consulta-erro" class="erro" role="alert" hidden></p>
+      <div id="consulta-resultado" hidden></div>
+      <div class="dialogo-acoes">
+        <button type="button" class="botao botao-contorno" data-fechar>Fechar</button>
+        <button type="submit" class="botao botao-principal">Buscar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmação de cancelamento -->
+  <dialog id="dlg-cancelar" aria-labelledby="dlg-cancelar-titulo">
+    <h2 id="dlg-cancelar-titulo">Cancelar este agendamento?</h2>
+    <p id="cancelar-texto"></p>
+    <div class="dialogo-acoes">
+      <button type="button" class="botao botao-contorno" data-fechar>Manter agendamento</button>
+      <button type="button" class="botao botao-perigo" id="btn-confirmar-cancelar">Cancelar agendamento</button>
+    </div>
+  </dialog>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <script src="util.js"></script>
+  <script src="cliente.js"></script>
+</body>
+</html>

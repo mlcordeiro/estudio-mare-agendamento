@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <title>Painel do dono | Estúdio Maré</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <a class="pular" href="#principal">Ir para o conteúdo</a>
+
+  <!-- Entrada -->
+  <main class="entrada" id="tela-login">
+    <form id="form-login" novalidate>
+      <h1>Painel do dono</h1>
+      <p class="entrada-texto">Entre com a senha para ver a agenda e cuidar dos serviços.</p>
+      <p id="erro-login" class="erro" role="alert" hidden></p>
+      <label class="campo" for="senha">
+        <span class="campo-rotulo">Senha</span>
+        <input type="password" id="senha" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="botao botao-principal botao-cheio" id="btn-entrar">Entrar</button>
+      <a class="botao-texto" href="index.html">Voltar para o site</a>
+    </form>
+  </main>
+
+  <!-- Painel -->
+  <div id="tela-painel" hidden>
+    <header class="topo">
+      <p class="topo-nome">Estúdio Maré <span>Painel do dono</span></p>
+      <nav class="topo-nav" aria-label="Seções">
+        <button type="button" class="aba" data-aba="agenda" aria-current="page">Agenda</button>
+        <button type="button" class="aba" data-aba="servicos">Serviços</button>
+      </nav>
+      <div class="topo-acoes">
+        <a class="botao-texto" href="index.html">Ver site</a>
+        <button type="button" class="botao-texto" id="btn-sair">Sair</button>
+      </div>
+    </header>
+
+    <main class="area" id="principal" tabindex="-1">
+      <!-- Agenda -->
+      <section id="aba-agenda" aria-labelledby="h-agenda">
+        <h1 id="h-agenda" class="so-leitor">Agenda</h1>
+
+        <div class="navegador-dia">
+          <button type="button" class="botao botao-contorno botao-icone" id="dia-anterior" aria-label="Dia anterior">‹</button>
+          <label class="so-leitor" for="agenda-data">Data</label>
+          <input type="date" id="agenda-data">
+          <button type="button" class="botao botao-contorno botao-icone" id="dia-seguinte" aria-label="Próximo dia">›</button>
+          <button type="button" class="botao botao-contorno" id="dia-hoje">Hoje</button>
+        </div>
+
+        <h2 class="dia-titulo" id="agenda-titulo"></h2>
+        <p class="dia-resumo" id="agenda-resumo" aria-live="polite"></p>
+
+        <ul class="linha-do-tempo" id="agenda-lista"></ul>
+
+        <details class="bloquear" id="bloquear">
+          <summary>Bloquear um horário</summary>
+          <form id="form-bloqueio" novalidate>
+            <p class="campo-ajuda">Use para almoço, folga ou compromisso. Os clientes deixam de ver esses horários.</p>
+            <p id="erro-bloqueio" class="erro" role="alert" hidden></p>
+            <div class="bloquear-campos">
+              <label class="campo" for="bloq-inicio"><span class="campo-rotulo">Das</span><input type="time" id="bloq-inicio" step="1800" value="12:00" required></label>
+              <label class="campo" for="bloq-fim"><span class="campo-rotulo">Às</span><input type="time" id="bloq-fim" step="1800" value="13:00" required></label>
+              <label class="campo bloquear-motivo" for="bloq-motivo"><span class="campo-rotulo">Motivo (opcional)</span><input type="text" id="bloq-motivo" maxlength="80" placeholder="Ex.: almoço"></label>
+            </div>
+            <button type="submit" class="botao botao-principal">Bloquear horário</button>
+          </form>
+        </details>
+      </section>
+
+      <!-- Serviços -->
+      <section id="aba-servicos" aria-labelledby="h-servicos" hidden>
+        <div class="cabecalho-secao">
+          <h1 id="h-servicos">Serviços</h1>
+          <button type="button" class="botao botao-principal" id="btn-novo-servico">Novo serviço</button>
+        </div>
+        <ul class="servicos-lista" id="lista-servicos-admin"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Formulário de serviço -->
+  <dialog id="dlg-servico" aria-labelledby="dlg-servico-titulo">
+    <form id="form-servico" novalidate>
+      <h2 id="dlg-servico-titulo">Novo serviço</h2>
+      <p id="erro-servico" class="erro" role="alert" hidden></p>
+      <input type="hidden" id="servico-id">
+      <label class="campo campo-primeiro" for="servico-nome"><span class="campo-rotulo">Nome</span><input type="text" id="servico-nome" maxlength="60" required></label>
+      <div class="duas-colunas">
+        <label class="campo" for="servico-duracao"><span class="campo-rotulo">Duração (minutos)</span><input type="number" id="servico-duracao" min="15" max="240" step="15" value="30" required></label>
+        <label class="campo" for="servico-preco"><span class="campo-rotulo">Preço (R$)</span><input type="text" id="servico-preco" inputmode="decimal" placeholder="80,00" required></label>
+      </div>
+      <label class="campo" for="servico-foto">
+        <span class="campo-rotulo">Foto que aparece para o cliente</span>
+        <select id="servico-foto">
+          <option value="cabelo">Cabelo (corte feminino)</option>
+          <option value="corte-masculino">Corte masculino</option>
+          <option value="escova">Escova</option>
+          <option value="barba">Barba</option>
+          <option value="coloracao">Coloração</option>
+          <option value="pele">Pele</option>
+          <option value="unhas">Unhas</option>
+          <option value="cilios">Cílios</option>
+        </select>
+      </label>
+      <label class="campo-check" for="servico-ativo"><input type="checkbox" id="servico-ativo" checked> Aparece para os clientes</label>
+      <div class="dialogo-acoes">
+        <button type="button" class="botao botao-contorno" data-fechar>Cancelar</button>
+        <button type="submit" class="botao botao-principal" id="btn-salvar-servico">Salvar serviço</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmação genérica -->
+  <dialog id="dlg-confirma" aria-labelledby="dlg-confirma-titulo">
+    <h2 id="dlg-confirma-titulo"></h2>
+    <p id="dlg-confirma-texto"></p>
+    <div class="dialogo-acoes">
+      <button type="button" class="botao botao-contorno" data-fechar>Voltar</button>
+      <button type="button" class="botao botao-perigo" id="dlg-confirma-ok"></button>
+    </div>
+  </dialog>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <script src="util.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

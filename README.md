@@ -62,8 +62,8 @@ Muitos salões e barbearias pequenos marcam horário por WhatsApp. Isso gera men
 Requisito: **Node.js 22.13 ou superior**.
 
 ```bash
-git clone https://github.com/SEU-USUARIO/agenda-salao.git
-cd agenda-salao
+git clone https://github.com/mlcordeiro/estudio_mare_agendamento.git
+cd estudio_mare_agendamento
 npm install
 npm start
 ```

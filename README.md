@@ -28,7 +28,7 @@ Muitos salões e barbearias pequenos marcam horário por WhatsApp. Isso gera men
 - Arquivo `.ics` para salvar o horário no calendário do celular
 - Funciona bem no celular e pelo teclado
 
-**Para o dono** (`/admin.html`, sem link na tela do cliente)
+**Para o dono** (`/admin.html`)
 - Agenda por dia, com marcar como concluído e cancelar
 - Bloqueio de horários (almoço, folga, compromisso), sem permitir bloquear por cima de cliente agendado
 - Cadastro, edição, ocultação e exclusão de serviços, escolhendo a foto de cada um

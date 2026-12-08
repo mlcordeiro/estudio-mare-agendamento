@@ -8,13 +8,8 @@ Sistema de agendamento para um salão de beleza (fictício, em Boa Viagem, no Re
 
 ## O problema
 
-Muitos salões e barbearias pequenos marcam horário por WhatsApp. Isso gera mensagens sem resposta, horários marcados duas vezes e tempo gasto repondo "tem vaga amanhã?". Aqui o cliente vê a disponibilidade na hora e o dono não precisa responder nada para confirmar.
+Muitos salões e barbearias pequenos marcam horário por WhatsApp. Isso gera mensagens sem resposta, horários marcados duas vezes e tempo gasto respondendo "tem vaga amanhã?". Aqui o cliente vê a disponibilidade na hora e o dono não precisa responder nada para confirmar.
 
-<!--
-  Se você conversou com alguém que tem esse problema, conte aqui em 2 ou 3 linhas
-  (quem é, o que ela/ele disse, o que mudou no projeto por causa disso).
-  Isso mostra pensamento de produto. Só escreva se for verdade.
--->
 
 ## Funcionalidades
 
@@ -54,7 +49,7 @@ Muitos salões e barbearias pequenos marcam horário por WhatsApp. Isso gera men
 | Front-end | HTML5, CSS3 (grid, flexbox, variáveis, `<dialog>`), JavaScript puro (`fetch`, `async/await`) |
 | Back-end | Node.js, Express, API REST |
 | Banco de dados | SQLite (módulo nativo `node:sqlite`) |
-| Testes | `node:test`: 14 testes das regras de horário e 21 testes da API, de ponta a ponta |
+| Testes | `node:test`: 14 testes das regras de horário e 23 testes da API, de ponta a ponta |
 | Fontes e imagens | Archivo, com eixo de largura (hospedada no projeto); ondas e favicon em SVG; fotos em WebP, recortadas e otimizadas (cerca de 400 KB no total) |
 
 ## Como rodar

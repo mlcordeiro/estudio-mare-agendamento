@@ -1,4 +1,4 @@
-# Estúdio Maré: agendamento online para salão
+# Estúdio Maré: agendamento online para salão de beleza
 
 Sistema de agendamento para um salão de beleza (fictício, em Boa Viagem, no Recife). O cliente escolhe o serviço, vê só os **horários realmente livres** e reserva em três passos. O dono acompanha a agenda do dia, bloqueia horários e cuida dos serviços em um painel protegido por senha.
 
